@@ -1,7 +1,7 @@
 using Aspire.Hosting;
 
 var builder = DistributedApplication.CreateBuilder(args);
-var web = builder.AddProject<Projects.Web>("web").WithHttpEndpoint(name: "http");
+var web = builder.AddDotnetProject("web", "../Web/Web.csproj").WithHttpEndpoint(name: "http");
 
 if (builder.ExecutionContext.IsRunMode)
 {
