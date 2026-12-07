@@ -6,10 +6,11 @@ and lets other resources use that address.
 
 ## Install and connect
 
-Requires .NET 10 and Aspire 13.6.5 or later. Add the package to your AppHost:
+Requires .NET 10 and Aspire 17.0.1 or later. The project registration below uses Aspire.Hosting.Dotnet.
+If you use Aspire 13.6, install Groundhog.Aspire.Hosting 1.3.2. Add the package to your Aspire 17 AppHost:
 
 ```text
-dotnet add package Groundhog.Aspire.Hosting --version 1.3.2
+dotnet add package Groundhog.Aspire.Hosting --version 2.0.0
 ```
 
 Use `dotnet add package` for this integration. Aspire CLI integration discovery currently accepts the
@@ -22,7 +23,7 @@ Follow the [illustrated first-tunnel walkthrough](https://github.com/Unifinity-S
 for the website steps, exact fields, and the response that confirms success.
 
 ```csharp
-builder.AddProject<Projects.Web>("web").WithGroundhogTunnel("my-tunnel");
+builder.AddDotnetProject("web", "../Web/Web.csproj").WithGroundhogTunnel("my-tunnel");
 ```
 
 This adds a `web-tunnel` resource that forwards to the project's `https` endpoint (or `http` if it has none; pass
@@ -33,7 +34,7 @@ AppHost's **Manage User Secrets** editor. Keep the key out of source control and
 Use `configure` to pass the public address to your app:
 
 ```csharp
-var web = builder.AddProject<Projects.Web>("web");
+var web = builder.AddDotnetProject("web", "../Web/Web.csproj");
 web.WithGroundhogTunnel("my-tunnel", configure: tunnel =>
     web.WithEnvironment("PublicOrigin", tunnel.Resource.PublicAddress));
 ```
@@ -43,7 +44,7 @@ On a team, each developer creates their own tunnel, for example `my-tunnel-dev1`
 `groundhog-tunnel-key`, so the AppHost code is the same for everyone:
 
 ```csharp
-builder.AddProject<Projects.Web>("web").WithGroundhogTunnel();
+builder.AddDotnetProject("web", "../Web/Web.csproj").WithGroundhogTunnel();
 ```
 
 Each developer sets `Parameters:groundhog-tunnel-name` and `Parameters:groundhog-tunnel-key` in the AppHost's user
@@ -55,8 +56,8 @@ When a gateway proxies to internal services, give those services the gateway's p
 discovery, as with Aspire dev tunnels:
 
 ```csharp
-var serviceA = builder.AddProject<Projects.ServiceA>("service-a");
-var apiGateway = builder.AddProject<Projects.ApiGateway>("api-gateway")
+var serviceA = builder.AddDotnetProject("service-a", "../ServiceA/ServiceA.csproj");
+var apiGateway = builder.AddDotnetProject("api-gateway", "../ApiGateway/ApiGateway.csproj")
     .WithReference(serviceA)
     .WithGroundhogTunnel("my-tunnel");
 
@@ -89,7 +90,7 @@ parameter holding the connection key copied when the tunnel was created. The tun
 Declare who may visit the tunnel (anyone, workspace members, API keys, IP ranges, per path) in the AppHost:
 
 ```csharp
-builder.AddProject<Projects.Web>("web")
+builder.AddDotnetProject("web", "../Web/Web.csproj")
     .WithGroundhogTunnel("my-tunnel", access => access
         .Allow(VisitorAllow.Members)
         .Path("/webhooks", VisitorAllow.Anyone)

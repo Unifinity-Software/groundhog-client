@@ -15,15 +15,17 @@ once it's connected (reconnecting, what your app sees).
 
 ## Install
 
-This guide uses **1.3.2**.
+This guide uses **2.0.0**.
 
 Add the `Groundhog.Aspire.Hosting` package to the AppHost project from nuget.org:
 
 ```
-dotnet add package Groundhog.Aspire.Hosting --version 1.3.2
+dotnet add package Groundhog.Aspire.Hosting --version 2.0.0
 ```
 
-It needs Aspire 13.6.5 or later and .NET 10. The complete runnable package consumer is
+Groundhog.Aspire.Hosting 2.0.0 needs Aspire 17.0.1 or later and .NET 10. If your AppHost uses Aspire 13.6,
+use Groundhog.Aspire.Hosting 1.3.2 and the [1.3.2 guide](https://github.com/Unifinity-Software/groundhog-client/blob/agent-v1.3.2/docs/aspire.md).
+For the project registrations shown here, add `Aspire.Hosting.Dotnet` to your AppHost at the same version as your other Aspire packages. The complete runnable package consumer is
 [samples/AspireQuickstart](../samples/AspireQuickstart/README.md). Earlier previews were built before this
 public repository existed; releases from this repository include public source links. The NuGet README
 contains the essential setup.
@@ -40,7 +42,7 @@ In the AppHost, add a tunnel to the resource you want to share:
 ```csharp
 var builder = DistributedApplication.CreateBuilder(args);
 
-builder.AddProject<Projects.Web>("web").WithGroundhogTunnel("my-tunnel");
+builder.AddDotnetProject("web", "../Web/Web.csproj").WithGroundhogTunnel("my-tunnel");
 
 builder.Build().Run();
 ```
@@ -66,7 +68,7 @@ Use `configure` to work with the tunnel, for example to give your app its public
 logging:
 
 ```csharp
-var web = builder.AddProject<Projects.Web>("web");
+var web = builder.AddDotnetProject("web", "../Web/Web.csproj");
 
 web.WithGroundhogTunnel("my-tunnel", configure: tunnel =>
 {
@@ -86,7 +88,7 @@ or take the tunnel name from a parameter:
 // Aspire masks it in the dashboard and reads it from Parameters:groundhog-tunnel-key in user secrets.
 var tunnelKey = builder.AddParameter("groundhog-tunnel-key", secret: true);
 
-var web = builder.AddProject<Projects.Web>("web");
+var web = builder.AddDotnetProject("web", "../Web/Web.csproj");
 
 var webTunnel = builder.AddGroundhogTunnel("web-tunnel", "my-tunnel", tunnelKey)
     .WithReference(web.GetEndpoint("https"));
@@ -153,7 +155,7 @@ Remove-Variable tunnelKey
 In the AppHost, add the tunnel without a name:
 
 ```csharp
-var web = builder.AddProject<Projects.Web>("web").WithGroundhogTunnel();
+var web = builder.AddDotnetProject("web", "../Web/Web.csproj").WithGroundhogTunnel();
 ```
 
 `WithGroundhogTunnel()` adds:
@@ -170,7 +172,7 @@ secret.
 To give `web` its public address as well, pass `configure`:
 
 ```csharp
-var web = builder.AddProject<Projects.Web>("web");
+var web = builder.AddDotnetProject("web", "../Web/Web.csproj");
 
 web.WithGroundhogTunnel(configure: webTunnel =>
     web.WithEnvironment("PublicOrigin", webTunnel.Resource.PublicAddress));
@@ -197,7 +199,7 @@ var tunnelName = builder.AddParameter("web-tunnel-name");
 // secret: true makes it a secret parameter, which Aspire masks in the dashboard.
 var tunnelKey = builder.AddParameter("web-tunnel-key", secret: true);
 
-var web = builder.AddProject<Projects.Web>("web");
+var web = builder.AddDotnetProject("web", "../Web/Web.csproj");
 
 var webTunnel = builder.AddGroundhogTunnel("web-tunnel", tunnelName, tunnelKey)
     .WithReference(web.GetEndpoint("https"));
@@ -218,10 +220,10 @@ same shape as Aspire's dev tunnels. Here `api-gateway` sits in front of `service
 // Aspire masks it in the dashboard and reads it from Parameters:groundhog-tunnel-key in user secrets.
 var tunnelKey = builder.AddParameter("groundhog-tunnel-key", secret: true);
 
-var serviceA = builder.AddProject<Projects.ServiceA>("service-a");
-var serviceB = builder.AddProject<Projects.ServiceB>("service-b");
+var serviceA = builder.AddDotnetProject("service-a", "../ServiceA/ServiceA.csproj");
+var serviceB = builder.AddDotnetProject("service-b", "../ServiceB/ServiceB.csproj");
 
-var apiGateway = builder.AddProject<Projects.ApiGateway>("api-gateway")
+var apiGateway = builder.AddDotnetProject("api-gateway", "../ApiGateway/ApiGateway.csproj")
     .WithReference(serviceA)
     .WithReference(serviceB);
 
@@ -243,7 +245,7 @@ is built. In publish mode nothing is set. Calls through the public address pass 
 With `WithGroundhogTunnel`, get the tunnel it added with `GetGroundhogTunnel()`:
 
 ```csharp
-var apiGateway = builder.AddProject<Projects.ApiGateway>("api-gateway")
+var apiGateway = builder.AddDotnetProject("api-gateway", "../ApiGateway/ApiGateway.csproj")
     .WithReference(serviceA)
     .WithReference(serviceB)
     .WithGroundhogTunnel("my-tunnel");
@@ -261,7 +263,7 @@ serviceB.WithReference(apiGateway, apiGatewayTunnel);
 By default anyone with the address can reach a tunnel. Declare who may visit, per path, as part of the AppHost:
 
 ```csharp
-builder.AddProject<Projects.Web>("web")
+builder.AddDotnetProject("web", "../Web/Web.csproj")
     .WithGroundhogTunnel("my-tunnel", access => access
         .Allow(VisitorAllow.Members)
         .Path("/webhooks", VisitorAllow.Anyone)
@@ -329,7 +331,7 @@ you're offline, the tunnel shows the problem in the dashboard and everything els
 If a resource really can't start without the tunnel, say so explicitly:
 
 ```csharp
-var webhookWorker = builder.AddProject<Projects.WebhookWorker>("webhook-worker");
+var webhookWorker = builder.AddDotnetProject("webhook-worker", "../WebhookWorker/WebhookWorker.csproj");
 web.WithGroundhogTunnel("my-tunnel", configure: tunnel => webhookWorker.WaitFor(tunnel));
 ```
 
@@ -386,7 +388,7 @@ By default a tunnel starts with the AppHost. To keep `my-tunnel` stopped until y
 add Aspire's `WithExplicitStart()` to the tunnel builder:
 
 ```csharp
-var web = builder.AddProject<Projects.Web>("web");
+var web = builder.AddDotnetProject("web", "../Web/Web.csproj");
 
 web.WithGroundhogTunnel("my-tunnel", configure: tunnel => tunnel.WithExplicitStart());
 ```
@@ -426,7 +428,7 @@ tunnel, the parameters `WithGroundhogTunnel` adds, and every environment variabl
 own configuration. The same AppHost code works for both:
 
 ```csharp
-var web = builder.AddProject<Projects.Web>("web");
+var web = builder.AddDotnetProject("web", "../Web/Web.csproj");
 
 web.WithGroundhogTunnel("my-tunnel", configure: tunnel =>
     web.WithEnvironment("PublicOrigin", tunnel.Resource.PublicAddress)

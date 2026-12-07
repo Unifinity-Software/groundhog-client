@@ -20,7 +20,7 @@
     the organisation-string guard (eng/check-org-strings.sh) allows exactly these elements.
   -->
   <PropertyGroup>
-    <VersionPrefix>1.3.2</VersionPrefix>
+    <VersionPrefix>2.0.0</VersionPrefix>
     <Authors>Unifinity Software Corporation</Authors>
     <Company>Unifinity Software Corporation</Company>
     <Copyright>Copyright (c) Unifinity Software Corporation</Copyright>

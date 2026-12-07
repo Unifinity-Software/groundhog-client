@@ -1,12 +1,13 @@
 <Project>
   <PropertyGroup>
-    <ClientPackageVersion Condition="'$(ClientPackageVersion)' == ''">1.3.2</ClientPackageVersion>
+    <ClientPackageVersion Condition="'$(ClientPackageVersion)' == ''">2.0.0</ClientPackageVersion>
   </PropertyGroup>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Aspire.Hosting.AppHost" Version="13.6.5" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
     <PackageVersion Include="Groundhog.Aspire.Hosting" Version="$(ClientPackageVersion)" />
   </ItemGroup>
 </Project>
