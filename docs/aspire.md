@@ -15,15 +15,15 @@ once it's connected (reconnecting, what your app sees).
 
 ## Install
 
-This guide uses **2.0.0**.
+This guide uses **2.0.1**.
 
 Add the `Groundhog.Aspire.Hosting` package to the AppHost project from nuget.org:
 
 ```
-dotnet add package Groundhog.Aspire.Hosting --version 2.0.0
+dotnet add package Groundhog.Aspire.Hosting --version 2.0.1
 ```
 
-Groundhog.Aspire.Hosting 2.0.0 needs Aspire 17.0.1 or later and .NET 10. If your AppHost uses Aspire 13.6,
+Groundhog.Aspire.Hosting 2.0.1 needs Aspire 17.0.1 or later and .NET 10. If your AppHost uses Aspire 13.6,
 use Groundhog.Aspire.Hosting 1.3.2 and the [1.3.2 guide](https://github.com/Unifinity-Software/groundhog-client/blob/agent-v1.3.2/docs/aspire.md).
 For the project registrations shown here, add `Aspire.Hosting.Dotnet` to your AppHost at the same version as your other Aspire packages. The complete runnable package consumer is
 [samples/AspireQuickstart](../samples/AspireQuickstart/README.md). Earlier previews were built before this

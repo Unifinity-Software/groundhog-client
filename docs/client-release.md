@@ -5,6 +5,14 @@ The four client packages share one semantic version: `Groundhog.Protocol`, `Grou
 publishes them to nuget.org and attaches packages and symbols to a GitHub Release. The server is not published
 as a NuGet package. Preview versions use a suffix such as `0.4.0-preview.3`.
 
+## 2.0.1 release scope
+
+Groundhog.Aspire.Hosting 2.0.1 requires YamlDotNet 18.1.2 or later to address
+[GHSA-r5w3-c3gf-w53h](https://github.com/advisories/GHSA-r5w3-c3gf-w53h). The Aspire quickstart
+uses the same dependency through the published package. This fixes the NU1903 restore failure
+with NuGet auditing enabled. All four client packages move to 2.0.1 together. The wire protocol,
+public APIs and IDE extensions are unchanged.
+
 ## 2.0.0 release scope
 
 Groundhog.Aspire.Hosting 2.0.0 requires Aspire 17.0.1 or later. The package-only quickstart uses
@@ -88,9 +96,9 @@ Run the complete affected local suites before pushing code or creating the relea
 local work. Fix failures and repeat affected checks after corrections.
 
 ```text
-dotnet build Groundhog.Client.slnx -c Release -p:Version=2.0.0
+dotnet build Groundhog.Client.slnx -c Release -p:Version=2.0.1
 dotnet test --solution Groundhog.Client.slnx -c Release --no-build
-dotnet pack Groundhog.Client.slnx -c Release --no-build -p:Version=2.0.0 -o artifacts/packages
+dotnet pack Groundhog.Client.slnx -c Release --no-build -p:Version=2.0.1 -o artifacts/packages
 ```
 
 The full client solution uses local fake relays and does not require Azurite, a server checkout or production

@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <ClientPackageVersion Condition="'$(ClientPackageVersion)' == ''">2.0.0</ClientPackageVersion>
+    <ClientPackageVersion Condition="'$(ClientPackageVersion)' == ''">2.0.1</ClientPackageVersion>
   </PropertyGroup>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>

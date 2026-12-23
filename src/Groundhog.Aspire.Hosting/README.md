@@ -10,7 +10,7 @@ Requires .NET 10 and Aspire 17.0.1 or later. The project registration below uses
 If you use Aspire 13.6, install Groundhog.Aspire.Hosting 1.3.2. Add the package to your Aspire 17 AppHost:
 
 ```text
-dotnet add package Groundhog.Aspire.Hosting --version 2.0.0
+dotnet add package Groundhog.Aspire.Hosting --version 2.0.1
 ```
 
 Use `dotnet add package` for this integration. Aspire CLI integration discovery currently accepts the
